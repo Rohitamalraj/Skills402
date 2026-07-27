@@ -1,0 +1,38 @@
+{
+  "name": "wallet-risk-score",
+  "version": "1.0.0",
+  "description": "Scores a Hedera account (age, tx history, token associations) with a transparent weighted rule set",
+  "homepage": "https://skills402.dev/skills/wallet-risk-score",
+  "author": "Rohit",
+  "license": "MIT",
+  "skill": {
+    "name": "Wallet Risk Score",
+    "category": "risk-scoring",
+    "api_base": "https://api.skills402.dev",
+    "protocols": ["x402", "hcs-26"],
+    "capabilities": ["wallet-risk-scoring"],
+    "files": {
+      "skill": "https://api.skills402.dev/skills/wallet-risk-score/manifest",
+      "metadata": "https://api.skills402.dev/skills/wallet-risk-score/meta.json",
+      "docs": "https://api.skills402.dev/skills/wallet-risk-score/docs"
+    }
+  },
+  "api": {
+    "base_url": "https://api.skills402.dev",
+    "authentication": { "type": "x402", "header": "PAYMENT-SIGNATURE" },
+    "endpoints": { "GET /skills/wallet-risk-score": "Weighted risk score for a Hedera account (params: accountId)" }
+  },
+  "commerce": {
+    "_note": "Skills402 extension — not part of the official HCS-26/skill-publish schema",
+    "scheme": "exact",
+    "network": "hedera:testnet",
+    "price": { "amount": "0.02", "asset": "0.0.0" },
+    "payTo": "0.0.xxxxx"
+  },
+  "compliance": {
+    "_note": "Skills402 extension",
+    "attestation_version": "v1-signed-claim",
+    "publisher_account_id": "0.0.xxxxx",
+    "audit_topic_id": "0.0.yyyyy"
+  }
+}

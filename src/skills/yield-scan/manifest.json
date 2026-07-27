@@ -1,0 +1,38 @@
+{
+  "name": "yield-scan",
+  "version": "1.0.0",
+  "description": "Ranks stablecoin lending yields across major DeFi protocols",
+  "homepage": "https://skills402.dev/skills/yield-scan",
+  "author": "Rohit",
+  "license": "MIT",
+  "skill": {
+    "name": "Yield Scan",
+    "category": "market-data",
+    "api_base": "https://api.skills402.dev",
+    "protocols": ["x402", "hcs-26"],
+    "capabilities": ["defi-yield-ranking"],
+    "files": {
+      "skill": "https://api.skills402.dev/skills/yield-scan/manifest",
+      "metadata": "https://api.skills402.dev/skills/yield-scan/meta.json",
+      "docs": "https://api.skills402.dev/skills/yield-scan/docs"
+    }
+  },
+  "api": {
+    "base_url": "https://api.skills402.dev",
+    "authentication": { "type": "x402", "header": "PAYMENT-SIGNATURE" },
+    "endpoints": { "GET /skills/yield-scan": "Ranked stablecoin yields" }
+  },
+  "commerce": {
+    "_note": "Skills402 extension — not part of the official HCS-26/skill-publish schema",
+    "scheme": "exact",
+    "network": "hedera:testnet",
+    "price": { "amount": "0.01", "asset": "0.0.0" },
+    "payTo": "0.0.xxxxx"
+  },
+  "compliance": {
+    "_note": "Skills402 extension",
+    "attestation_version": "v1-signed-claim",
+    "publisher_account_id": "0.0.xxxxx",
+    "audit_topic_id": "0.0.yyyyy"
+  }
+}
