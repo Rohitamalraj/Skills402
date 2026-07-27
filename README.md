@@ -90,6 +90,22 @@ actual discovery path an outside agent would use).
 - `npm run publish-registry` — publish both skill manifests to the registry topic
 - `npm run agent-demo` — live end-to-end agent flow against a running server
 
+## Live on testnet
+
+Real Hedera testnet consensus + settlement, from an actual `npm run agent-demo` run:
+
+- **Registry topic** (`0.0.9770763`) — both skill manifests published:
+  [hashscan.io/testnet/topic/0.0.9770763](https://hashscan.io/testnet/topic/0.0.9770763)
+- **Audit topic** (`0.0.9770764`) — firewall allow/deny + attestation log entries:
+  [hashscan.io/testnet/topic/0.0.9770764](https://hashscan.io/testnet/topic/0.0.9770764)
+- **`yield-scan` settlement**:
+  [hashscan.io/testnet/transaction/0.0.7162784-1785130799-677459506](https://hashscan.io/testnet/transaction/0.0.7162784-1785130799-677459506)
+- **`wallet-risk-score` settlement**:
+  [hashscan.io/testnet/transaction/0.0.7162784-1785130818-944742109](https://hashscan.io/testnet/transaction/0.0.7162784-1785130818-944742109)
+- **Firewall deny** — the demo agent's next call after these two was denied with
+  HTTP 403 (`"Session spend cap exceeded"`) before any payment was attempted,
+  and logged as a `deny` entry on the audit topic above.
+
 ## Known v1 limitations
 
 - **Single-topic registry, not full HCS-26.** No TypeScript client exists yet
