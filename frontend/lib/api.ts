@@ -14,3 +14,6 @@ export const hashscanTopic = (topicId: string): string =>
 
 export const hashscanAccount = (accountId: string): string =>
   `https://hashscan.io/testnet/account/${accountId}`;
+
+export const formatHbar = (tinybar: string | number, digits = 4): string =>
+  `${(Number(tinybar) / 1e8).toFixed(digits)} HBAR`;

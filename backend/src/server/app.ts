@@ -10,7 +10,7 @@ import type { ServerConfig } from "../core/config.js";
 import { buildFacilitator } from "../core/facilitator.js";
 import { validateRequest, productIdFromPath, priceForProduct } from "../core/catalog.js";
 import type { HederaSigner } from "../hedera/client.js";
-import { writeAuditEntry } from "../hcs/audit.js";
+import { writeAuditEntry, readAuditEntries } from "../hcs/audit.js";
 import {
   readRegistryEnvelopes,
   resolveCatalog,
@@ -217,6 +217,57 @@ export const createApp = (deps: AppDeps): Hono => {
 
     const result = await invokeExternalSkill({ accountId, privateKey, url, params });
     return c.json(result);
+  });
+
+  // Dashboard data: every number here is derived live from the audit topic
+  // (real firewall allow/deny + attestation entries) — nothing is tracked in
+  // a local database, so a restart or a second gateway instance can't drift
+  // from what's actually on-chain.
+  app.get("/stats", async (c) => {
+    const entries = await readAuditEntries(config.hederaNetwork, config.auditTopicId, fetchImpl);
+
+    let totalRevenueTinybar = 0;
+    let totalCalls = 0;
+    let totalDenied = 0;
+    let totalAttestations = 0;
+    const perSkill = new Map<string, { calls: number; revenueTinybar: number }>();
+
+    for (const e of entries) {
+      if (e.type === "firewall") {
+        if (e.decision === "allow") {
+          const amount = Number(e.amountTinybar ?? "0");
+          totalRevenueTinybar += amount;
+          totalCalls += 1;
+          const skillId = e.skillId ?? "unknown";
+          const cur = perSkill.get(skillId) ?? { calls: 0, revenueTinybar: 0 };
+          cur.calls += 1;
+          cur.revenueTinybar += amount;
+          perSkill.set(skillId, cur);
+        } else {
+          totalDenied += 1;
+        }
+      } else if (e.type === "attestation") {
+        totalAttestations += 1;
+      }
+    }
+
+    const bySkill = [...perSkill.entries()]
+      .map(([skillId, v]) => ({ skillId, calls: v.calls, revenueTinybar: String(v.revenueTinybar) }))
+      .sort((a, b) => Number(b.revenueTinybar) - Number(a.revenueTinybar));
+
+    const recent = entries
+      .slice()
+      .sort((a, b) => b.ts - a.ts)
+      .slice(0, 25);
+
+    return c.json({
+      totalRevenueTinybar: String(totalRevenueTinybar),
+      totalCalls,
+      totalDenied,
+      totalAttestations,
+      bySkill,
+      recent,
+    });
   });
 
   return app;

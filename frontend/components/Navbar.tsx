@@ -7,6 +7,7 @@ const links = [
   { label: "ARCHITECTURE", href: "/#architecture" },
   { label: "SKILLS", href: "/skills#skills" },
   { label: "REGISTRY", href: "/skills#registry" },
+  { label: "DASHBOARD", href: "/dashboard#dashboard" },
 ];
 
 export default function Navbar() {
