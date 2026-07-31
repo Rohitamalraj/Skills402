@@ -10,7 +10,7 @@ describe("readRegistryEnvelopes", () => {
       json: async () => ({
         messages: [
           { message: b64({ p: "some-other-protocol", foo: "bar" }) },
-          { message: b64(buildEnvelope("register", { name: "yield-scan", version: "1.0.0" }, 1)) },
+          { message: b64(buildEnvelope("register", { name: "yield-scan", version: "1.0.0" }, 1, "builtin")) },
         ],
         links: { next: null },
       }),
@@ -25,9 +25,9 @@ describe("readRegistryEnvelopes", () => {
 describe("resolveCatalog", () => {
   it("keeps only the latest manifest per name@version, in consensus order", () => {
     const envelopes: RegistryEnvelope[] = [
-      buildEnvelope("register", { name: "yield-scan", version: "1.0.0", description: "v1" }, 1),
-      buildEnvelope("update", { name: "yield-scan", version: "1.0.0", description: "v1-fixed" }, 2),
-      buildEnvelope("register", { name: "wallet-risk-score", version: "1.0.0", description: "wrs" }, 3),
+      buildEnvelope("register", { name: "yield-scan", version: "1.0.0", description: "v1" }, 1, "builtin"),
+      buildEnvelope("update", { name: "yield-scan", version: "1.0.0", description: "v1-fixed" }, 2, "builtin"),
+      buildEnvelope("register", { name: "wallet-risk-score", version: "1.0.0", description: "wrs" }, 3, "builtin"),
     ];
 
     const catalog = resolveCatalog(envelopes);

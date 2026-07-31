@@ -36,7 +36,7 @@ const manifests = [
 ];
 
 for (const manifest of manifests) {
-  const envelope = buildEnvelope("register", manifest, Date.now());
+  const envelope = buildEnvelope("register", manifest, Date.now(), "builtin");
   const { transactionId } = await publishToRegistry(signer, config.registryTopicId, envelope);
   console.log(`Published ${manifest.name}@${manifest.version} -> tx ${transactionId}`);
   console.log(`  https://hashscan.io/testnet/transaction/${transactionId}`);

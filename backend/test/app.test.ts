@@ -76,6 +76,6 @@ describe("resource server pre-validation (offline)", () => {
     expect(res.status).toBe(200);
     const body = (await res.json()) as { topicId: string; skills: Array<{ name: string }> };
     expect(body.topicId).toBe("0.0.5555");
-    expect(body.skills).toEqual([{ name: "yield-scan", version: "1.0.0" }]);
+    expect(body.skills).toEqual([{ name: "yield-scan", version: "1.0.0", _source: "builtin" }]);
   });
 });
